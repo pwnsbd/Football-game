@@ -15,8 +15,25 @@ public class PlayerMovements : MonoBehaviour
     {
         if (Input.GetKeyDown("space"))
         {
-            Debug.Log("space Pressed");
+            // We want the player to jump, so to jump we have to move upward that is in y direction
+            GetComponent<Rigidbody>().linearVelocity = new Vector3(0, 5, 0);
+
         }
-        
+        if (Input.GetKey("up"))
+        {
+            GetComponent<Rigidbody>().linearVelocity = new Vector3(0, 0, -3);
+        }
+        if (Input.GetKey("down"))
+        {
+            GetComponent<Rigidbody>().linearVelocity = new Vector3(0, 0, 3);
+        }
+        if (Input.GetKey("left"))
+        {
+            GetComponent<Rigidbody>().linearVelocity = new Vector3(3, 0, 0);
+        }
+        if (Input.GetKey("right"))
+        {
+            GetComponent<Rigidbody>().linearVelocity = new Vector3(-3, 0, 0);
+        }
     }
 }
